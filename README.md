@@ -33,7 +33,7 @@ Question ──embed──▶ similarity search ──top-k chunks──▶ LLM 
 
 ```bash
 # 1. Get the free models (one time)
-ollama pull llama3.2
+ollama pull qwen2.5:3b
 ollama pull nomic-embed-text
 
 # 2. Install Python dependencies
@@ -46,8 +46,8 @@ streamlit run app.py
 ```
 Open http://localhost:8501, paste a repo URL, click **Index repository**, and start asking.
 
-> 💡 Weak computer? Use a smaller model: `ollama pull llama3.2:1b` and pick it in the sidebar.
-> Stronger computer? Try `qwen2.5-coder:7b` for better code answers.
+> 💡 Weak computer? Use a smaller model: `ollama pull qwen2.5:1.5b` and pick it in the sidebar.
+> Stronger computer (16GB+ RAM free)? Try `qwen2.5:7b` or `qwen2.5-coder:7b` for better code answers.
 
 ### Configuration (optional)
 Copy `.env.example` to `.env` to change models, Ollama URL, chunk sizes, etc.
@@ -63,7 +63,7 @@ The tests use fake embeddings and a fake LLM, so they run in under a second with
 ## 🇸🇦 بالعربي
 **DevContext-AI** أداة مجانية تعمل على جهازك: تعطيها رابط مستودع GitHub، فتقرأ الكود وتخزنه في قاعدة بيانات متجهات (ChromaDB)، ثم تسألها بالعربي أو الإنجليزي عن أي شيء في الكود، فتجيبك مع ذكر الملفات التي اعتمدت عليها. تستخدم تقنية **RAG** ونماذج مجانية عبر **Ollama**، بدون أي مفتاح API.
 
-**التشغيل:** ثبّت Ollama ← `ollama pull llama3.2` و `ollama pull nomic-embed-text` ← `pip install -r requirements.txt` ← `streamlit run app.py`.
+**التشغيل:** ثبّت Ollama ← `ollama pull qwen2.5:3b` و `ollama pull nomic-embed-text` ← `pip install -r requirements.txt` ← `streamlit run app.py`.
 
 ## 🛠️ Tech stack
 Python · Streamlit · LangChain · ChromaDB · Ollama · GitPython · pytest
